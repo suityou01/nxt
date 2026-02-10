@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "module": {
+      "type": "string",
+      "description": "Module name to add",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      }
+    },
+    "accounts": {
+      "type": "array",
+      "description": "Account names to update (comma-separated)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "all": {
+      "type": "boolean",
+      "description": "Add to all accounts",
+      "default": false
+    }
+  },
+  "required": ["module"]
+}
+

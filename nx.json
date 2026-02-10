@@ -1,0 +1,95 @@
+{
+  "extends": "nx/presets/npm.json",
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "plugins": [
+    {
+      "plugin": "@govuk-once/nx-terraform",
+      "options": {
+        "defaultRegion": "eu-west-2"
+      }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      }
+    }
+  ],
+  "targetDefaults": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ],
+      "cache": true
+    },
+    "init": {
+      "cache": true,
+      "inputs": [
+        "terraform"
+      ]
+    },
+    "validate": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "terraform"
+      ],
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "plan": {
+      "cache": false,
+      "dependsOn": [
+        "^build",
+        "init"
+      ]
+    },
+    "apply": {
+      "cache": false,
+      "dependsOn": [
+        "^build",
+        "plan"
+      ]
+    }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
+    "production": [
+      "default",
+      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/jest.config.[jt]s",
+      "!{projectRoot}/src/test-setup.[jt]s",
+      "!{projectRoot}/.eslintrc.json",
+      "!{projectRoot}/test-setup.[jt]s"
+    ],
+    "terraform": [
+      "{projectRoot}/**/*.tf",
+      "{projectRoot}/**/*.tfvars",
+      "{projectRoot}/nx-terraform.yaml",
+      "!{projectRoot}/.terraform/**",
+      "!{projectRoot}/**/*.tfstate*",
+      "!{projectRoot}/**/*.tfplan"
+    ],
+    "sharedGlobals": []
+  },
+  "generators": {
+    "@govuk-once/nx-terraform": {
+      "module": {
+        "directory": "libs/terraform-modules"
+      },
+      "account": {
+        "directory": "apps/accounts"
+      }
+    }
+  }
+}

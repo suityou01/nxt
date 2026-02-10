@@ -1,0 +1,168 @@
+# <%= project %>-<%= environment %>
+
+AWS Account: <%= project %>
+Environment: <%= environment %>
+Region: <%= region %>
+
+## Backend Configuration
+
+This project uses **S3 native state locking** (Terraform 1.10+), which eliminates the need for DynamoDB.
+
+### Features
+- ✅ State stored in S3 with versioning
+- ✅ Native S3 locking via `use_lockfile = true`
+- ✅ Server-side encryption (AES256)
+- ✅ Automatic lock file management (`.tflock` files)
+- ❌ No DynamoDB required (deprecated)
+
+### First Time Setup
+
+The `nxt-init` command will automatically:
+1. Check if the S3 backend bucket exists
+2. Create it if missing with best practices:
+   - Versioning enabled
+   - Encryption enabled
+   - Public access blocked
+   - Lifecycle policy (90-day retention)
+
+**Note:** DynamoDB is no longer needed for state locking. If you have an existing `dynamodb_table` configuration, you can remove it after confirming S3 locking works.
+
+## Modules Used
+
+<% for (const m of modules) { %>
+module "<%= m %>" 
+<% } %>
+
+## Usage
+
+```bash
+# Initialize (automatically creates backend bucket if needed)
+nxt-init <%= project %> <%= environment %>
+
+# Plan changes
+nxt-plan <%= project %> <%= environment %>
+
+# Apply changes
+nxt-apply <%= project %> <%= environment %>
+
+# Validate configuration
+nxt-validate <%= project %> <%= environment %>
+
+# Format code
+nxt-fmt <%= project %> <%= environment %>
+```
+
+## Advanced Usage
+
+### Skip Automatic Backend Creation
+
+If the backend bucket already exists:
+
+```bash
+nxt-init <%= project %> <%= environment %> --skipBackendBucketCheck
+```
+
+### Reconfigure Backend
+
+To reconfigure the backend (e.g., after changing bucket):
+
+```bash
+nxt-init <%= project %> <%= environment %> --reconfigure
+```
+
+### Manual Backend Creation
+
+If you prefer to create the backend manually:
+
+```bash
+nxt-init <%= project %> <%= environment %> --createBackendBucket=false
+```
+
+## State Locking
+
+### How It Works
+
+When you run `terraform apply`, Terraform:
+1. Creates a lock file: `<%= project %>/<%= environment %>/terraform.tfstate.tflock`
+2. Uses S3 conditional writes (PutObject with If-None-Match)
+3. Prevents concurrent modifications
+4. Automatically cleans up the lock file after completion
+
+### Lock File Permissions
+
+Ensure your IAM role/user has these S3 permissions:
+- `s3:GetObject` (state file)
+- `s3:PutObject` (state and lock files)
+- `s3:DeleteObject` (lock file cleanup)
+- `s3:ListBucket`
+
+Example IAM policy:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::YOUR-TERRAFORM-STATE-BUCKET"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::YOUR-TERRAFORM-STATE-BUCKET/<%= project %>/<%= environment %>/*"
+    }
+  ]
+}
+```
+
+## Migrating from DynamoDB Locking
+
+If you're migrating from the old DynamoDB-based locking:
+
+1. Ensure you're using Terraform >= 1.10.0
+2. Add `use_lockfile = true` to your backend config
+3. Run `terraform init -reconfigure`
+4. Test that locking works
+5. Remove `dynamodb_table` from your backend config
+6. (Optional) Delete the DynamoDB table if no longer used
+
+## Troubleshooting
+
+### Lock Acquisition Failed
+
+If you see "Error acquiring the state lock":
+- Another user/process is currently running Terraform
+- Wait for them to finish, or
+- If the process crashed, manually delete the lock file:
+  `aws s3 rm s3://YOUR-BUCKET/<%= project %>/<%= environment %>/terraform.tfstate.tflock`
+
+### Backend Bucket Not Found
+
+Run the init command which will create it:
+```bash
+nxt-init <%= project %> <%= environment %>
+```
+
+### Permission Denied
+
+Ensure your AWS credentials have the required S3 permissions (see above).
+
+## Variables
+
+Update `terraform.tfvars` with your values:
+- `backend_bucket`: Your S3 bucket name for state storage
+- Add any module-specific variables below
+
+## Learn More
+
+- [Terraform S3 Backend Documentation](https://developer.hashicorp.com/terraform/language/backend/s3)
+- [S3 Native State Locking](https://www.bschaatsbergen.com/s3-native-state-locking)
+- [Terraform 1.10 Release Notes](https://github.com/hashicorp/terraform/releases/tag/v1.10.0)
+`

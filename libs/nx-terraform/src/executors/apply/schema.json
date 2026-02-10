@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "planFile": {
+      "type": "string",
+      "description": "Path to plan file",
+      "default": "tfplan"
+    },
+    "autoApprove": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip interactive approval"
+    },
+    "requirePlan": {
+      "type": "boolean",
+      "default": true,
+      "description": "Require a plan file to exist before apply"
+    }
+  }
+}
+

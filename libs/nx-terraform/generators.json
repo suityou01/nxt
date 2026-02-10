@@ -1,0 +1,29 @@
+{
+	"$schema": "http://json-schema.org/schema",
+	"generators": {
+		"module": {
+			"factory": "./src/generators/module/generator",
+			"schema": "./src/generators/module/schema.json",
+			"description": "Generate a Terraform module",
+			"aliases": ["m"]
+		},
+		"add-module": {
+			"factory": "./src/generators/add-module/generator",
+			"schema": "./src/generators/add-module/schema.json",
+			"description": "Add a Terraform module to a project, specific projects or all projects",
+			"aliases": ["am"]
+		},
+		"remove-module": {
+			"factory": "./src/generators/remove-module/generator",
+			"schema": "./src/generators/remove-module/schema.json",
+			"description": "Remove a Terraform module from a project, specific projects of all projects",
+			"aliases": ["rm"]
+		},
+		"account": {
+			"factory": "./src/generators/account/generator",
+			"schema": "./src/generators/account/schema.json",
+			"description": "Generate AWS account configuration",
+			"aliases": ["a"]
+		}
+	}
+}

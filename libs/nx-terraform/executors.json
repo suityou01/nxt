@@ -1,0 +1,39 @@
+{
+	"executors": {
+		"init": {
+			"implementation": "./src/executors/init/executor",
+			"schema": "./src/executors/init/schema.json",
+			"description": "Initialize Terraform workspace with backend configuration"
+		},
+		"plan": {
+			"implementation": "./src/executors/plan/executor",
+			"schema": "./src/executors/plan/schema.json",
+			"description": "Run Terraform plan with environment specific variables"
+		},
+		"apply": {
+			"implementation": "./src/executors/apply/executor",
+			"schema": "./src/executors/apply/schema.json",
+			"description": "Run Terraform apply with safety checks"
+		},
+		"destroy": {
+			"implementation": "./src/executors/destroy/executor",
+			"schema": "./src/executors/destroy/schema.json",
+			"description": "Run Terraform destroy with confirmation"
+		},
+		"validate": {
+			"implementation": "./src/executors/validate/executor",
+			"schema": "./src/executors/validate/schema.json",
+			"description": "Validate Terraform Configuration"
+		},
+		"fmt": {
+			"implementation": "./src/executors/fmt/executor",
+			"schema": "./src/executors/fmt/schema.json",
+			"description": "Format Terraform files"
+		},
+		"tflint": {
+			"implementation": "./src/executors/tflint/executor",
+			"schema": "./src/executors/tflint/schema.json",
+			"description": "Run tflint on Terraform code"
+		}
+	}
+}

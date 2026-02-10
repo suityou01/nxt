@@ -1,0 +1,23 @@
+{
+  "name": "@govukonce/nx-terraform",
+  "version": "0.0.1",
+  "main": "./src/index.js",
+  "typings": "./src/index.d.ts",
+  "generators": "./generators.json",
+  "executors": "./executors.json",
+  "dependencies": {
+    "@nx/devkit": "^22.0.2",
+    "chalk": "^5.6.2",
+    "prompts": "^2.4.2",
+    "yaml": "^2.8.1"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./generators.json": "./generators.json",
+    "./executors.json": "./executors.json",
+    ".": "./src/index.js"
+  },
+  "devDependencies": {
+    "@types/prompts": "^2.4.9"
+  }
+}

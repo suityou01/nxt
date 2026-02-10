@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "varFile": {
+      "type": "string",
+      "description": "Path to variables file"
+    },
+    "vars": {
+      "type": "object",
+      "description": "Additional variables"
+    },
+    "out": {
+      "type": "string",
+      "description": "Output plan file",
+      "default": "tfplan"
+    },
+    "destroy": {
+      "type": "boolean",
+      "default": false,
+      "description": "Create a destroy plan"
+    }
+  }
+}
+

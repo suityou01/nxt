@@ -1,0 +1,9 @@
+# Account outputs
+
+# Add individual modules
+<% for (const m of modules) { %>
+output "<%= m %>" {
+  description = "Outputs from <%= m %>"
+  value       = module.<%= m %>
+}
+<% } %>

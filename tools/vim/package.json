@@ -1,0 +1,8 @@
+{
+	"scripts": {
+		"vim:install": "cd tools/vim && chmod +x install.sh && ./install.sh",
+		"vim:uninstall": "rm -f ~/.vim/plugin/nx-terraform.vim ~/.config/nvim/plugin/nx-terraform.vim && echo 'Vim plugin uninstalled'",
+		"vim:link": "ln -sf $(pwd)/tools/vim/nx-terraform.vim ~/.vim/plugin/nx-terraform.vim && echo 'Vim plugin linked'",
+		"postinstall": "echo '\n💡 Tip: Run npm run vim:install to set up the Vim plugin\n'"
+	}
+}

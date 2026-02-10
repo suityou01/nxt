@@ -1,0 +1,56 @@
+{
+	"$schema": "http://json-schema.org/schema",
+	"type": "object",
+	"properties": {
+		"project": {
+			"type": "string",
+			"description": "Project name",
+			"$default": {
+				"$source": "argv",
+				"index": 0
+			}
+		},
+		"environment": {
+			"type": "string",
+			"description": "Single environment OR comma-delimited list OR mnemonic (standard, common, full)",
+			"$default": {
+				"$source": "argv",
+				"index": 1
+			}
+		},
+		"environments": {
+			"type": "string",
+			"description": "Alias for environment (supports comma-delimited list or mnemonics)"
+		},
+		"accountId": {
+			"type": ["string", "number"],
+			"description": "AWS Account ID",
+			"$default": {
+				"$source": "argv",
+				"index": 2
+			}
+		},
+		"region": {
+			"type": "string",
+			"description": "AWS Region",
+			"default": "eu-west-2"
+		},
+		"backendBucket": {
+			"type": "string",
+			"description": "S3 bucket for Terraform state"
+		},
+		"modules": {
+			"type": "array",
+			"description": "Terraform modules to include (must exist)",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
+		"kms_key_id": {
+			"type": "string",
+			"description": "Key of the KMS store"
+		}
+	},
+	"required": ["project", "environment"]
+}

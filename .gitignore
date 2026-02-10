@@ -1,0 +1,14 @@
+node_modules/
+dist/
+tmp/
+
+# Terraform
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/*.tfplan
+**/.terraform.tfstate.lock.info
+
+# Plugin build output
+/dist/libs/nx-terraform/
+

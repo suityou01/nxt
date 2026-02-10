@@ -1,0 +1,17 @@
+{
+  "name": "terraform-modules-github-aws-oidc",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/terraform-modules/github-aws-oidc",
+  "targets": {
+    "validate": {
+      "executor": "@govuk-once/nx-terraform:validate"
+    },
+    "fmt": {
+      "executor": "@govuk-once/nx-terraform:fmt"
+    }
+  },
+  "tags": [
+    "type:terraform-module"
+  ]
+}

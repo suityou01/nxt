@@ -1,0 +1,28 @@
+# <%= name %> Module
+
+<%= description %>
+
+## Usage
+
+```hcl
+module "<%= name %>" {
+  source = "../../libs/terraform-modules/<%= name %>"
+  
+  environment = "dev"
+  project     = "my-project"
+  
+  # Add module-specific variables here
+}
+```
+
+## Variables
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|----------|
+| environment | Environment name | string | - | yes |
+| project | Project name | string | - | yes |
+| tags | Common tags | map(string) | {} | no |
+
+## Outputs
+
+<!-- Add outputs documentation -->
